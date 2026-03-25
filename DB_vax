@@ -1,0 +1,73 @@
+-- =========================
+-- PROPIETARIO
+-- =========================
+CREATE TABLE propietario (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100),
+    tipo_documento VARCHAR(20),
+    documento VARCHAR(50),
+    telefono VARCHAR(20),
+    email VARCHAR(100),
+    direccion VARCHAR(200),
+    ciudad VARCHAR(100),
+    departamento VARCHAR(100),
+    codigo_postal VARCHAR(10),
+    pais VARCHAR(100) DEFAULT 'Colombia'
+);
+
+-- =========================
+-- MASCOTA
+-- =========================
+CREATE TABLE mascota (
+    id SERIAL PRIMARY KEY,
+    propietario_id INT REFERENCES propietario(id),
+    nombre VARCHAR(100),
+    especie VARCHAR(50),
+    raza VARCHAR(50),
+    fecha_nacimiento DATE,
+    microchip VARCHAR(100)
+);
+
+-- =========================
+-- VETERINARIO
+-- =========================
+CREATE TABLE veterinario (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100),
+    tipo_documento VARCHAR(20),
+    documento VARCHAR(50),
+    registro_profesional VARCHAR(100),
+    especialidad VARCHAR(100),
+    clinica VARCHAR(100),
+    telefono VARCHAR(20),
+    email VARCHAR(100),
+    direccion VARCHAR(200),
+    ciudad VARCHAR(100),
+    departamento VARCHAR(100),
+    codigo_postal VARCHAR(10),
+    pais VARCHAR(100) DEFAULT 'Colombia'
+);
+
+-- =========================
+-- VACUNA
+-- =========================
+CREATE TABLE vacuna (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100),
+    fabricante VARCHAR(100)
+);
+
+-- =========================
+-- APLICACION DE VACUNA
+-- =========================
+CREATE TABLE aplicacion_vacuna (
+    id SERIAL PRIMARY KEY,
+    mascota_id INT REFERENCES mascota(id),
+    vacuna_id INT REFERENCES vacuna(id),
+    veterinario_id INT REFERENCES veterinario(id),
+    fecha_aplicacion DATE,
+    lote VARCHAR(100),
+    fecha_vencimiento DATE,
+    certificado_qr TEXT,
+    firma_veterinario BOOLEAN DEFAULT TRUE
+);
